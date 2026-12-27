@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 import os
 import re
 
-from plater3d.config import Config, get_appimage_default
+from plater3d.config import Config, get_appimage_default, get_sed_binary
 from plater3d.job import PrintJob
 
 PLATE_SPEC_RE = re.compile(r"(?P<num>\d+)(-(?P<end>\d+))?")
@@ -83,8 +83,8 @@ def fixup_gcode_headers(gcode_file, container_dir):
     if container_dir:
         cmds.append(f"s|^;MESH:{container_dir}/|;MESH:|")
 
-    cmd = ['sed', '-i', "\n".join(cmds), gcode_file]
-    subprocess.run(cmd)
+    cmd = [get_sed_binary(), '-i', "\n".join(cmds), gcode_file]
+    subprocess.run(cmd, check=True)
 
 object_settings = namedtuple('object_settings', 'file index position')
 

@@ -6,6 +6,7 @@ import shutil
 import os
 import sys
 from plater3d.appimage import AppImage2
+from plater3d.config import get_sed_binary
 from plater3d.slicers.cura5 import CURA5Config
 import logging
 from collections import namedtuple
@@ -62,9 +63,9 @@ def sub_header_variables(header, gcode_file):
             patches.append(("%" + var + "%", val))
 
     cmds = " ".join([f"s/{p}/{r}/g\n" for p, r in patches])
-    cmd = ['sed', '-i', cmds, gcode_file]
+    cmd = [get_sed_binary(), '-i', cmds, gcode_file]
     print(" ".join(cmd))
-    subprocess.run(cmd)
+    subprocess.run(cmd, check=True)
 
 # temporary
 part = namedtuple('part', 'filename offset rotation')
@@ -161,7 +162,7 @@ if __name__ == "__main__":
         lines = len(header)
         replacement = ''.join(header).replace('\n', '\\n')
         #TODO: 2 here is to keep FLAVOR
-        cmd = ['sed', '-i', f'2,+{lines}c{replacement}', args.output]
-        subprocess.run(cmd)
+        cmd = [get_sed_binary(), '-i', f'2,+{lines}c{replacement}', args.output]
+        subprocess.run(cmd, check=True)
         print(''.join(header))
         sub_header_variables(header, args.output)
