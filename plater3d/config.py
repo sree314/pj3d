@@ -51,6 +51,10 @@ def get_config_dir():
 
     return Path(os.path.abspath(os.path.expanduser(path)))
 
+def get_sed_binary():
+    # Gcode fixups use GNU sed's -i and relative line ranges.
+    return 'gsed' if platform.system() == 'Darwin' else 'sed'
+
 def get_appimage_default():
     s = platform.system()
     if s == 'Linux':

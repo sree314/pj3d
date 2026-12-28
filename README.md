@@ -18,6 +18,10 @@ pip3 install -r requirements.txt
 
 Including `stlinfo`, from [here](https://github.com/sree314/stlinfo)
 
+Gcode header fixes require GNU sed. On macOS, install it with
+`brew install gnu-sed` so that `gsed` is on your PATH. On other systems
+the scripts use `sed`.
+
 Then, to install this package, run:
 
 ```
